@@ -6,7 +6,7 @@ COPY index.html tsconfig.json vite.config.ts ./
 COPY src ./src
 RUN npm run build
 
-FROM golang:1.27.1-alpine AS backend
+FROM golang:1.27.5-alpine AS backend
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
