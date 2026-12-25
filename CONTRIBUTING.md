@@ -31,6 +31,8 @@ pre-commit install
 
 Run `npm run build` before `npm run test:e2e`; the browser tests use the files in `dist`. CI runs the same checks, and also builds and starts the Docker image.
 
+Two TypeScript versions are installed on purpose. `tsc` is TypeScript 7, from the `@typescript/native` alias. ESLint loads TypeScript 6 through the `typescript` alias, because `typescript-eslint` does not support version 7 yet. Update both by hand; Dependabot may skip aliased packages.
+
 ## Make the change
 
 - Read [Architecture](docs/architecture.md) for where code belongs, and [Design](docs/design.md) before changing the interface.
