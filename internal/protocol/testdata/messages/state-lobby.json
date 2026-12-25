@@ -1,0 +1,35 @@
+{
+  "type": "state",
+  "room": {
+    "code": "ABC234",
+    "hostId": "p1",
+    "stageId": "s1",
+    "game": 0,
+    "round": 0,
+    "settings": {
+      "category": "mix",
+      "undercovers": 1,
+      "whiteGuys": 0
+    },
+    "players": [
+      {
+        "id": "p1",
+        "name": "Mint",
+        "avatar": 1,
+        "connected": true,
+        "alive": true,
+        "ready": false
+      }
+    ],
+    "self": {
+      "id": "p1",
+      "secret": {
+        "kind": "none"
+      }
+    },
+    "stage": {
+      "phase": "lobby"
+    },
+    "history": []
+  }
+}

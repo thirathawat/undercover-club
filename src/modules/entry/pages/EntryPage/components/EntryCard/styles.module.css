@@ -1,0 +1,39 @@
+.card {
+  padding: var(--md-sys-space-6);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-lowest);
+  animation: var(--animation-page-enter);
+}
+.modes {
+  margin-block-end: var(--md-sys-space-6);
+}
+.recovery {
+  margin-block-end: var(--md-sys-space-6);
+  text-align: center;
+  animation: var(--animation-surface-enter);
+}
+.recovery h2 {
+  margin-block-end: var(--md-sys-space-1);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: 1.4;
+}
+.recovery p,
+.note {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+.note {
+  margin-block-start: var(--md-sys-space-3);
+  text-align: center;
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block-start: var(--md-sys-space-2);
+}
+@media (min-width: 40rem) {
+  .card {
+    padding: var(--md-sys-space-8);
+  }
+}

@@ -1,0 +1,15 @@
+.description {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.75;
+}
+.failure {
+  margin-block-start: var(--md-sys-space-4);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--md-sys-space-3);
+  margin-block-start: var(--md-sys-space-6);
+}

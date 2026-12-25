@@ -1,0 +1,30 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-3);
+  animation: var(--animation-page-enter);
+}
+.invite {
+  padding-inline: var(--md-sys-space-4);
+}
+/* NOTE: Stays on the page while empty, so that a new text is announced. */
+.status:not(:empty) {
+  margin-block: var(--md-sys-space-6) var(--md-sys-space-4);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+.code {
+  display: flex;
+  flex-direction: column;
+}
+.code span {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+.code strong {
+  font-family: var(--md-ref-typeface-brand);
+  font-size: var(--md-sys-typescale-headline-small-size);
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}

@@ -1,0 +1,10 @@
+{
+  "type": "reply",
+  "id": "1",
+  "ok": true,
+  "session": {
+    "code": "ABC234",
+    "playerId": "p1",
+    "token": "secret"
+  }
+}

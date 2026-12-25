@@ -1,0 +1,91 @@
+/*
+ * NOTE: CSS Modules rename the animations they mention, so components use these
+ * properties instead. They stay "none" for anyone who asked for less motion.
+ */
+:root {
+  --animation-page-enter: none;
+  --animation-surface-enter: none;
+  --animation-fade-enter: none;
+  --animation-selection-enter: none;
+  --animation-bar-enter: none;
+  --animation-dialog-enter: none;
+  --animation-backdrop-enter: none;
+  --animation-waiting-dot: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --animation-page-enter: surface-enter var(--md-sys-motion-duration-long)
+      var(--md-sys-motion-easing-enter);
+    --animation-surface-enter: surface-enter
+      var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-enter);
+    --animation-fade-enter: fade-enter var(--md-sys-motion-duration-medium)
+      var(--md-sys-motion-easing-standard);
+    --animation-selection-enter: selection-enter
+      var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-enter);
+    --animation-bar-enter: bar-enter var(--md-sys-motion-duration-long)
+      var(--md-sys-motion-easing-enter);
+    --animation-dialog-enter: dialog-enter var(--md-sys-motion-duration-medium)
+      var(--md-sys-motion-easing-enter);
+    --animation-backdrop-enter: backdrop-enter
+      var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+    --animation-waiting-dot: waiting-dot 1.2s ease-in-out 3;
+  }
+  button,
+  input,
+  select {
+    transition:
+      background-color var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-standard),
+      color var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-standard),
+      border-color var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-standard),
+      transform var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-standard);
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes surface-enter {
+  from {
+    opacity: 0.75;
+    transform: translateY(8px);
+  }
+}
+@keyframes fade-enter {
+  from {
+    opacity: 0.75;
+  }
+}
+@keyframes selection-enter {
+  from {
+    transform: scale(0.85);
+  }
+}
+@keyframes bar-enter {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes dialog-enter {
+  from {
+    opacity: 0.75;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes waiting-dot {
+  30% {
+    transform: translateY(-4px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+}

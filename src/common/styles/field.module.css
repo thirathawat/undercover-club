@@ -1,0 +1,16 @@
+.label {
+  display: block;
+  margin-block-end: var(--md-sys-space-2);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: 500;
+}
+.help,
+.error {
+  margin-block-start: 6px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+.error {
+  color: var(--md-sys-color-error);
+  animation: var(--animation-surface-enter);
+}

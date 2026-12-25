@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "client/*": ["./src/client/*"],
+      "common/*": ["./src/common/*"],
+      "modules/*": ["./src/modules/*"],
+      "testUtils/*": ["./src/testUtils/*"],
+      "e2e/*": ["./e2e/*"]
+    }
+  },
+  "include": ["src", "e2e", "*.config.ts"]
+}

@@ -1,0 +1,30 @@
+.modal {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: var(--md-sys-space-8) var(--md-sys-space-6) var(--md-sys-space-6);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.modal[open] {
+  animation: var(--animation-dialog-enter);
+}
+.modal::backdrop {
+  background: var(--md-sys-color-scrim);
+  animation: var(--animation-backdrop-enter);
+}
+.title {
+  margin-block: var(--md-sys-space-5);
+  padding-inline-end: var(--md-sys-space-4);
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.close {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+}

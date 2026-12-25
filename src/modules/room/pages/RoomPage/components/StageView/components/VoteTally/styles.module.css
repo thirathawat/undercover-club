@@ -1,0 +1,9 @@
+.tally {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+  width: 100%;
+  margin: 0;
+  padding: 0 0 var(--md-sys-space-3);
+  list-style: none;
+}

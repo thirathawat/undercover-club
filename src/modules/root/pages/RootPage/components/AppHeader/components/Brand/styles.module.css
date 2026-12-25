@@ -1,0 +1,17 @@
+.brand {
+  display: flex;
+  gap: var(--md-sys-space-2);
+  align-items: center;
+  font-family: var(--md-ref-typeface-brand);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--md-sys-color-primary);
+}

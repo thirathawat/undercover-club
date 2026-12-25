@@ -1,0 +1,20 @@
+.button {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--md-sys-control-size-icon);
+  min-height: var(--md-sys-control-height);
+  padding: var(--md-sys-space-3);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-primary);
+}
+.button:disabled {
+  opacity: 0.45;
+}
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--md-sys-color-secondary-container);
+  }
+}

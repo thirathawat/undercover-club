@@ -1,0 +1,77 @@
+.page {
+  padding-block: var(--md-sys-space-2) var(--md-sys-size-navigation-clearance);
+}
+/* NOTE: Fixed to the bottom on a phone, beside the heading on a wide screen. */
+.navigation {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 5;
+}
+.heading {
+  margin-block-end: var(--md-sys-space-5);
+}
+.share {
+  margin-block-end: var(--md-sys-space-6);
+}
+.play,
+.history,
+.people {
+  display: none;
+  flex-direction: column;
+  gap: var(--md-sys-space-4);
+  min-width: 0;
+}
+.views[data-view='play'] .play,
+.views[data-view='history'] .history,
+.views[data-view='people'] .people {
+  display: flex;
+}
+@media (min-width: 40rem) {
+  .page {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+}
+@media (min-width: 60rem) {
+  .page {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    max-width: none;
+    padding-block-end: var(--md-sys-space-12);
+  }
+  .heading {
+    margin-block-end: var(--md-sys-space-4);
+  }
+  .navigation {
+    position: static;
+    grid-row: 1;
+    grid-column: 2;
+    margin-inline-start: var(--md-sys-space-6);
+  }
+  .share,
+  .views {
+    grid-column: 1 / -1;
+  }
+  .views[data-view='play'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--md-sys-space-6);
+  }
+  .views[data-view='play'] .history {
+    display: flex;
+  }
+  .views[data-view='history'] {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .views[data-view='people'] .people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--md-sys-space-6);
+  }
+}

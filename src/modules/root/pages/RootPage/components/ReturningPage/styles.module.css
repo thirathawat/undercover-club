@@ -1,0 +1,15 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+  padding-block: var(--md-sys-space-16);
+  text-align: center;
+  animation: var(--animation-page-enter);
+}
+.page h1 {
+  font-size: var(--md-sys-typescale-headline-small-size);
+}
+.page p {
+  color: var(--md-sys-color-on-surface-variant);
+}

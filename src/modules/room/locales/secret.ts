@@ -1,0 +1,9 @@
+export const REGION = 'คำลับส่วนตัว';
+export const CONCEALED = '••••••';
+export const YOU_ARE_WHITE_GUY = 'คุณคือ White Guy';
+export const WORD_LABEL = 'คำลับของคุณ';
+export const SHOW_WORD = 'ดูคำลับ';
+export const HIDE_WORD = 'ซ่อนคำ';
+export const NEUTRAL_LABEL = 'ข้อมูลลับของคุณ';
+export const SHOW_NEUTRAL = 'ดูข้อมูลลับ';
+export const HIDE_NEUTRAL = 'ซ่อนข้อมูลลับ';

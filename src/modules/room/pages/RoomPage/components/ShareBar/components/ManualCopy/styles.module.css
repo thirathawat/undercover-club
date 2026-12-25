@@ -1,0 +1,11 @@
+.manual {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--md-sys-space-2);
+  animation: var(--animation-surface-enter);
+}
+.manual label {
+  grid-column: 1 / -1;
+  font-size: var(--md-sys-typescale-body-medium-size);
+}

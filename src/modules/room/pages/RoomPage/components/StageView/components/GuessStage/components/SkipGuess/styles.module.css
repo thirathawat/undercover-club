@@ -1,0 +1,5 @@
+.confirmation {
+  width: 100%;
+  padding-block-start: var(--md-sys-space-3);
+  border-block-start: 1px solid var(--md-sys-color-outline-variant);
+}
