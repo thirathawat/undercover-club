@@ -1,0 +1,75 @@
+{
+  "type": "state",
+  "room": {
+    "code": "ABC234",
+    "hostId": "p1",
+    "stageId": "s1",
+    "game": 1,
+    "round": 2,
+    "settings": {
+      "category": "mix",
+      "undercovers": 1,
+      "whiteGuys": 1
+    },
+    "players": [
+      {
+        "id": "p1",
+        "name": "Mint",
+        "avatar": 1,
+        "connected": true,
+        "alive": true,
+        "ready": false
+      },
+      {
+        "id": "p2",
+        "name": "Beam",
+        "avatar": 2,
+        "connected": false,
+        "alive": true,
+        "ready": false
+      },
+      {
+        "id": "p3",
+        "name": "Fah",
+        "avatar": 3,
+        "connected": true,
+        "alive": false,
+        "ready": false,
+        "role": "whiteGuy"
+      }
+    ],
+    "self": {
+      "id": "p1",
+      "secret": {
+        "kind": "word",
+        "word": "กาแฟ"
+      }
+    },
+    "stage": {
+      "phase": "clue",
+      "speakerId": "p2"
+    },
+    "history": [
+      {
+        "id": 1,
+        "game": 1,
+        "round": 1,
+        "playerId": "p1",
+        "name": "Mint",
+        "avatar": 1,
+        "text": "หวาน",
+        "skipped": false
+      },
+      {
+        "id": 2,
+        "game": 1,
+        "round": 1,
+        "playerId": "p2",
+        "name": "Beam",
+        "avatar": 2,
+        "text": "",
+        "skipped": true
+      }
+    ]
+  }
+}

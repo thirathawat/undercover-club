@@ -1,0 +1,24 @@
+[
+  { "id": "1", "type": "create", "name": "Mint", "avatar": 2, "pin": "012345" },
+  { "id": "2", "type": "join", "code": "ABC234", "name": "Mint", "avatar": 2, "pin": "012345" },
+  { "id": "3", "type": "resume", "code": "ABC234", "token": "secret" },
+  { "id": "4", "type": "recover", "code": "ABC234", "name": "Mint", "pin": "012345" },
+  { "id": "5", "type": "leave" },
+  {
+    "id": "6",
+    "type": "updateSettings",
+    "stageId": "s1",
+    "settings": { "category": "food", "undercovers": 2, "whiteGuys": 1 }
+  },
+  { "id": "7", "type": "startGame", "stageId": "s1" },
+  { "id": "8", "type": "confirmSecret", "stageId": "s1" },
+  { "id": "9", "type": "giveClue", "stageId": "s1", "text": "sweet" },
+  { "id": "10", "type": "skipSpeaker", "stageId": "s1" },
+  { "id": "11", "type": "castVote", "stageId": "s1", "targetId": "p2" },
+  { "id": "12", "type": "closeVote", "stageId": "s1" },
+  { "id": "13", "type": "guessWord", "stageId": "s1", "text": "tea" },
+  { "id": "14", "type": "skipGuess", "stageId": "s1" },
+  { "id": "15", "type": "continue", "stageId": "s1" },
+  { "id": "16", "type": "playAgain", "stageId": "s1" },
+  { "id": "17", "type": "removePlayer", "stageId": "s1", "targetId": "p2" }
+]

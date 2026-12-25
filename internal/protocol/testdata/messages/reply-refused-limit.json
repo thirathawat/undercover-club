@@ -1,0 +1,9 @@
+{
+  "type": "reply",
+  "id": "4",
+  "ok": false,
+  "error": {
+    "code": "TEXT_LENGTH",
+    "limit": 80
+  }
+}

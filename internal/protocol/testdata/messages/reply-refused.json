@@ -1,0 +1,8 @@
+{
+  "type": "reply",
+  "id": "3",
+  "ok": false,
+  "error": {
+    "code": "HOST_ONLY"
+  }
+}
