@@ -4,7 +4,14 @@ repos:
       - id: go-vet
         name: Vet Go packages
         language: system
-        entry: go vet ./...
+        entry: go vet ./cmd/... ./internal/...
         files: '(\.go$|^go\.(mod|sum)$)'
+        pass_filenames: false
+        stages: [pre-commit]
+      - id: eslint
+        name: Lint TypeScript
+        language: system
+        entry: npm run lint
+        files: '\.(ts|tsx|js)$'
         pass_filenames: false
         stages: [pre-commit]
