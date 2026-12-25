@@ -41,3 +41,5 @@ Run `npm run build` before `npm run test:e2e`; the browser tests use the files i
 ## Open a pull request
 
 Explain the problem, what changed for players or operators, and how you checked it. Add screenshots for visible changes.
+
+`main` accepts changes only through a pull request whose CI checks pass. Your contribution is released under the [MIT License](LICENSE).

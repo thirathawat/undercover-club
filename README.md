@@ -1,5 +1,8 @@
 # Undercover Club
 
+[![CI](https://github.com/thirathawat/undercover-club/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thirathawat/undercover-club/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 ![Undercover Club: one word, one clue, who is undercover?](docs/assets/cover.jpg)
 
 Undercover Club is a social deduction game for friends in the same room. Each player reads a secret word on their own phone, gives a clue about it, and votes for the player whose word seems different. The conversation happens out loud. The app deals the words, counts the votes and keeps a notebook of the clues.
@@ -76,3 +79,7 @@ Open <http://localhost:8080>. [Operations](docs/operations.md) covers running wi
 | [Design](docs/design.md)             | Change the interface without breaking its rules        |
 | [Contributing](CONTRIBUTING.md)      | Set up the checks and prepare a pull request           |
 | [Security](SECURITY.md)              | Report a vulnerability and see how secrets are handled |
+
+## License
+
+Released under the [MIT License](LICENSE).
