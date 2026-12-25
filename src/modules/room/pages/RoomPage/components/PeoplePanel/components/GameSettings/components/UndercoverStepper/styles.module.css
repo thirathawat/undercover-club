@@ -1,0 +1,10 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-1);
+}
+.stepper strong {
+  min-width: 16px;
+  font-weight: 500;
+  text-align: center;
+}

@@ -1,0 +1,30 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(60px, 1fr) minmax(40px, 1fr) auto;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  text-align: start;
+}
+.name {
+  overflow-wrap: anywhere;
+}
+.row strong {
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: 500;
+}
+.bar {
+  height: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  overflow: clip;
+}
+.bar > i {
+  display: block;
+  width: calc(var(--vote-share) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--md-sys-color-primary);
+  transform-origin: left;
+  animation: var(--animation-bar-enter);
+}

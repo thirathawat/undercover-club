@@ -1,0 +1,18 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+  padding-block: var(--md-sys-space-12) var(--md-sys-space-6);
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+  animation: var(--animation-surface-enter);
+}
+.empty h3 {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 500;
+}
+.empty p {
+  font-size: var(--md-sys-typescale-body-medium-size);
+}

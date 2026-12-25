@@ -1,0 +1,38 @@
+.candidate {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--md-sys-space-2) var(--md-sys-space-3);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: transparent;
+  text-align: start;
+}
+.candidate[aria-pressed='true'] {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 50%;
+}
+.candidate[aria-pressed='true'] .mark {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.check {
+  animation: var(--animation-selection-enter);
+}

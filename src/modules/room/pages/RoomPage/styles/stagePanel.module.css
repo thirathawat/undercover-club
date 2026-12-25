@@ -1,0 +1,94 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-6);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+  text-align: center;
+  animation: var(--animation-surface-enter);
+}
+.title {
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.text {
+  max-width: 60ch;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+.round {
+  align-self: flex-start;
+  margin-block-end: var(--md-sys-space-1);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-block-end: var(--md-sys-space-1);
+  border-radius: 50%;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.progress {
+  padding: var(--md-sys-space-2) var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: 500;
+}
+.waiting {
+  padding-block-end: var(--md-sys-space-3);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+.footnote {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  text-align: center;
+}
+/* NOTE: Gives the part a player acts on more room than the panel's own gap. */
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+  width: 100%;
+  margin-block-start: var(--md-sys-space-3);
+}
+.spaced {
+  margin-block-start: var(--md-sys-space-3);
+}
+.action {
+  width: 100%;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.choices {
+  display: grid;
+  gap: var(--md-sys-space-3);
+  width: 100%;
+  margin-block-start: var(--md-sys-space-4);
+}
+@media (width > 22rem) {
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 40rem) {
+  .panel {
+    padding: var(--md-sys-space-8);
+  }
+  .action {
+    max-width: 360px;
+  }
+}

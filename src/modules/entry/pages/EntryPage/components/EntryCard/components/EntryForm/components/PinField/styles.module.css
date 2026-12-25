@@ -1,0 +1,13 @@
+.control {
+  position: relative;
+}
+.input {
+  padding-inline-end: var(--md-sys-space-16);
+  font-family: var(--md-ref-typeface-brand);
+  letter-spacing: 0.12em;
+}
+.visibility {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+}

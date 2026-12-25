@@ -1,0 +1,15 @@
+export const BRAND_NAME = 'undercover';
+export const SKIP_TO_CONTENT = 'ข้ามไปเนื้อหา';
+export const RULES = 'วิธีเล่น';
+export const LEAVE = 'ออกจากห้อง';
+export const DISMISS_PROBLEM = 'ปิดข้อความแจ้งเตือน';
+export const UPDATING_GAME = 'รอสักครู่ กำลังอัปเดตเกม…';
+export const OFFLINE = 'การเชื่อมต่อหลุด กำลังกลับเข้าห้องให้อัตโนมัติ… คำใบ้ที่พิมพ์ไว้ยังอยู่';
+export const RETURNING_TITLE = 'กำลังกลับเข้าวงเดิม';
+export const RETURNING_DESCRIPTION = 'รอสักครู่ เรากำลังดึงสถานะล่าสุด';
+export const ONLINE_LABEL = 'พร้อมเข้าวง';
+export const ONLINE_ANNOUNCEMENT = 'เชื่อมต่อแล้ว';
+export const CONNECTING_LABEL = 'กำลังเชื่อมต่อ…';
+export const CONNECTING_ANNOUNCEMENT = 'กำลังเชื่อมต่อใหม่';
+export const RETURNING_LABEL = 'กลับเข้าห้อง…';
+export const RETURNING_ANNOUNCEMENT = 'กำลังกลับเข้าห้อง';

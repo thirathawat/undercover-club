@@ -1,0 +1,8 @@
+.done {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-2);
+  margin-block: var(--md-sys-space-3);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  animation: var(--animation-surface-enter);
+}

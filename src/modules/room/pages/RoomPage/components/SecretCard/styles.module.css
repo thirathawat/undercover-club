@@ -1,0 +1,29 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  animation: var(--animation-surface-enter);
+}
+.content {
+  flex: 1;
+  min-width: 0;
+}
+.content span {
+  display: block;
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+.content strong {
+  display: block;
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.toggle {
+  padding-inline: var(--md-sys-space-4);
+  background: transparent;
+  color: inherit;
+}

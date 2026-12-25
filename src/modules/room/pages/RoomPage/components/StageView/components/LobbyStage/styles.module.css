@@ -1,0 +1,10 @@
+.avatars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--md-sys-space-1);
+  margin-block-start: var(--md-sys-space-2);
+}
+.avatar {
+  animation: var(--animation-fade-enter);
+}

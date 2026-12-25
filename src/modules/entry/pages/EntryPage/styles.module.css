@@ -1,0 +1,29 @@
+.page {
+  max-width: 480px;
+  margin-inline: auto;
+  padding-block: var(--md-sys-space-4) var(--md-sys-space-8);
+}
+.footnote {
+  margin-block-start: var(--md-sys-space-6);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  text-align: center;
+}
+@media (min-width: 40rem) {
+  .page {
+    padding-block-start: var(--md-sys-space-8);
+  }
+}
+@media (min-width: 60rem) {
+  .page {
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    align-items: center;
+    gap: var(--md-sys-space-6) var(--md-sys-space-12);
+    max-width: 960px;
+    padding-block: var(--md-sys-space-16);
+  }
+  .footnote {
+    grid-column: 1 / -1;
+  }
+}

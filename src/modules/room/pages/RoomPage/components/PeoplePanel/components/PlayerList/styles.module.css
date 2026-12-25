@@ -1,0 +1,5 @@
+.players {
+  margin: var(--md-sys-space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}

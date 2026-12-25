@@ -1,0 +1,12 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: start;
+}
+.length {
+  align-self: flex-end;
+  margin-block-start: var(--md-sys-space-1);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+}

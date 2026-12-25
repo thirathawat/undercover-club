@@ -1,0 +1,15 @@
+.toggle {
+  min-width: 88px;
+  min-height: var(--md-sys-control-height);
+  padding: var(--md-sys-space-2) var(--md-sys-space-4);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: 500;
+}
+.toggle[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}

@@ -1,0 +1,8 @@
+.manual {
+  animation: var(--animation-surface-enter);
+}
+.manual p {
+  margin-block-end: var(--md-sys-space-4);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}

@@ -1,0 +1,12 @@
+.rule {
+  padding-inline-start: var(--md-sys-space-1);
+}
+.rule strong {
+  font-weight: 500;
+}
+.rule p {
+  margin-block-start: var(--md-sys-space-1);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.75;
+}

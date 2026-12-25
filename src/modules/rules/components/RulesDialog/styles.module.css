@@ -1,0 +1,15 @@
+.rules {
+  display: grid;
+  gap: var(--md-sys-space-5);
+  margin: 0 0 var(--md-sys-space-6);
+  padding-inline-start: var(--md-sys-space-6);
+}
+.recovery {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.75;
+}
+.close {
+  width: 100%;
+  margin-block-start: var(--md-sys-space-6);
+}

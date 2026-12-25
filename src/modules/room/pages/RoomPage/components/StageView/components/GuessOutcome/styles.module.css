@@ -1,0 +1,9 @@
+.outcome {
+  width: 100%;
+  padding: var(--md-sys-space-3) var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
