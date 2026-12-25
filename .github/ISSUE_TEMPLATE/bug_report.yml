@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in the game or the server does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leave out PINs, room codes and other players' names. Do not report a security vulnerability here; [report it privately](https://github.com/thirathawat/undercover-club/security/advisories/new).
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the number of players, the game settings and the stage of the game.
+      placeholder: |
+        1. Create a room with three players
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, Safari 18
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit
+      description: If you run the server yourself.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or errors
