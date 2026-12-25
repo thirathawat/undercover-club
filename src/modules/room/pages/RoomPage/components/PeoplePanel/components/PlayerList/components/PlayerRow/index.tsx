@@ -1,6 +1,7 @@
 import { Crown, UserRoundMinus } from 'lucide-react';
 import Avatar from 'common/components/Avatar';
 import IconButton from 'common/components/IconButton';
+import { Phase } from 'modules/connection/constants';
 import { useRoomContext } from 'modules/room/contexts/RoomContext';
 import { REMOVE } from 'modules/room/locales/people';
 import { HOST, YOU } from 'modules/room/locales/room';
@@ -23,7 +24,9 @@ import getPlayerStatus from './utils/getPlayerStatus';
  */
 export default function PlayerRow({ player, onRemove }: PlayerRowProps) {
   const { room, isDisabled } = useRoomContext();
+  const { stage } = room;
   const { id, name, avatar, alive } = player;
+  const isSpeaking = stage.phase === Phase.Clue && stage.speakerId === id;
 
   /** Asks to remove this player. */
   const handleRemoveClick = () => onRemove(id);
@@ -39,7 +42,7 @@ export default function PlayerRow({ player, onRemove }: PlayerRowProps) {
             <Crown size={15} role="img" aria-label={HOST} />
           )}
         </strong>
-        <span className={styles.status}>
+        <span className={styles.status} data-speaking={isSpeaking}>
           {getPlayerStatus({ room, player })}
         </span>
       </div>

@@ -66,7 +66,7 @@ describe('<GuessForm />', async () => {
         );
         expect(ButtonSpy).toHaveBeenCalledExactlyOnceWith(
           {
-            className: `${panel.action} ${panel.spaced}`,
+            className: panel.action,
             type: 'submit',
             disabled: true,
             children: 'ตรวจคำตอบก่อนส่ง',

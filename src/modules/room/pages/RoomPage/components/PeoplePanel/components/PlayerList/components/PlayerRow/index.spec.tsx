@@ -2,6 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { AvatarProps } from 'common/components/Avatar/types';
 import type { IconButtonProps } from 'common/components/IconButton/types';
+import { Phase } from 'modules/connection/constants';
 import RoomContext from 'modules/room/contexts/RoomContext';
 import buildPlayer from 'testUtils/buildPlayer';
 import buildRoom from 'testUtils/buildRoom';
@@ -34,11 +35,10 @@ describe('<PlayerRow />', async () => {
   const renderRow = (
     props: PlayerRowProps = defaultProps,
     isDisabled = false,
+    room = MOCK_ROOM,
   ) =>
     render(
-      <RoomContext
-        value={{ room: MOCK_ROOM, isDisabled, sendCommand: sendCommandSpy }}
-      >
+      <RoomContext value={{ room, isDisabled, sendCommand: sendCommandSpy }}>
         <PlayerRow {...props} />
       </RoomContext>,
     );
@@ -50,7 +50,7 @@ describe('<PlayerRow />', async () => {
 
         const params = { room: MOCK_ROOM, player: MOCK_PLAYER };
         expect(screen.getByText('ชื่อ-b').textContent).toBe('ชื่อ-b');
-        expect(screen.getByText('status')).toBeInstanceOf(HTMLElement);
+        expect(screen.getByText('status').dataset.speaking).toBe('false');
         expect(screen.queryByRole('img')).toBeNull();
         expect(AvatarSpy).toHaveBeenCalledExactlyOnceWith(
           { className: styles.avatar, index: MOCK_PLAYER.avatar },
@@ -62,6 +62,22 @@ describe('<PlayerRow />', async () => {
       });
     });
   });
+
+  describe.each([true, false])(
+    'player is speaking, connected: %s',
+    (connected) => {
+      describe('display', () => {
+        it('should highlight the status', () => {
+          const stage = { phase: Phase.Clue, speakerId: 'b' } as const;
+          const player = buildPlayer({ id: 'b', connected });
+
+          renderRow({ ...defaultProps, player }, false, buildRoom({ stage }));
+
+          expect(screen.getByText('status').dataset.speaking).toBe('true');
+        });
+      });
+    },
+  );
 
   describe('viewer is the host', () => {
     describe('display', () => {

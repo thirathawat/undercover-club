@@ -1,4 +1,5 @@
-import { GAME_ROUND } from 'modules/room/locales/room';
+import { ROUND } from 'modules/room/locales/history';
+import { GAME } from 'modules/room/locales/room';
 import HistoryEntryItem from './components/HistoryEntryItem';
 import styles from './styles.module.css';
 import type { HistoryRoundProps } from './types';
@@ -19,7 +20,9 @@ export default function HistoryRound({
 }: HistoryRoundProps) {
   return (
     <section>
-      <h3 className={styles.title}>{GAME_ROUND({ game, round })}</h3>
+      <h3 className={styles.title}>
+        {GAME(game)} <span>{ROUND(round)}</span>
+      </h3>
       <ol className={styles.entries}>
         {entries.map((entry) => (
           <HistoryEntryItem

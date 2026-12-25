@@ -8,6 +8,7 @@ import {
 import type {
   GameRequest,
   GameState,
+  Place,
   Problem,
   Room,
   ServerMessage,
@@ -22,6 +23,7 @@ import {
   ANSWER_TIMEOUT_MS,
   FIRST_RETRY_DELAY_MS,
   LONGEST_RETRY_DELAY_MS,
+  OUTAGE_PROBLEM_CODES,
   RETRY_BACKOFF_BASE,
 } from './constants';
 import { REMOVAL_PROBLEM_CODE_MAPPER } from './mappers';
@@ -152,8 +154,7 @@ export default class GameConnection {
       void this.request({ type: RequestType.Resume, code, token });
       return;
     }
-    this.failedAttempts = 0;
-    this.update({ place: { at: PlaceKind.Door, isOnline: true } });
+    this.arrive({ at: PlaceKind.Door, isOnline: true });
   }
 
   /** Gives up a failed socket and tries again after a growing wait. */
@@ -164,10 +165,13 @@ export default class GameConnection {
     this.socket = undefined;
     socket.close();
     const { place, isBusy } = this.state;
-    const isInterrupted = isBusy || code !== LocalProblemCode.ConnectionDropped;
+    // NOTE: The player did not ask to resume, so its failure is not theirs to read.
+    const isResuming = this.pending?.request.type === RequestType.Resume;
+    const shouldReport =
+      isBusy || (!isResuming && code !== LocalProblemCode.ConnectionDropped);
     this.update({
       place: { ...place, isOnline: false },
-      ...(isInterrupted && { problem: { code } }),
+      ...(shouldReport && { problem: { code } }),
     });
     this.settle(false);
     const delay = Math.min(
@@ -276,13 +280,7 @@ export default class GameConnection {
 
   /** Shows the player the latest room. */
   private receiveRoom(room: Room): void {
-    this.failedAttempts = 0;
-    const { problem } = this.state;
-    const isDropOver = problem?.code === LocalProblemCode.ConnectionDropped;
-    this.update({
-      place: { at: PlaceKind.Room, isOnline: true, room },
-      problem: isDropOver ? undefined : problem,
-    });
+    this.arrive({ at: PlaceKind.Room, isOnline: true, room });
     switch (this.pending?.request.type) {
       case RequestType.Create:
       case RequestType.Join:
@@ -291,6 +289,14 @@ export default class GameConnection {
         this.settle(true);
         break;
     }
+  }
+
+  /** Shows an online place and drops a problem that only the outage caused. */
+  private arrive(place: Place): void {
+    this.failedAttempts = 0;
+    const { problem } = this.state;
+    const isOver = problem && OUTAGE_PROBLEM_CODES.has(problem.code);
+    this.update({ place, problem: isOver ? undefined : problem });
   }
 
   /** Forgets the seat and puts the player outside, saying why if known. */

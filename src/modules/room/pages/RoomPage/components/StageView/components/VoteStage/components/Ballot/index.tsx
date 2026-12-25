@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import Button from 'common/components/Button';
-import { RequestType, type Phase } from 'modules/connection/constants';
+import { RequestType } from 'modules/connection/constants';
 import { useRoomContext } from 'modules/room/contexts/RoomContext';
 import * as locales from 'modules/room/locales/vote';
 import panel from 'modules/room/pages/RoomPage/styles/stagePanel.module.css';
-import type { StageProps } from 'modules/room/pages/RoomPage/types';
 import findPlayer from 'modules/room/utils/findPlayer';
 import CandidateOption from './components/CandidateOption';
 import styles from './styles.module.css';
+import type { BallotProps } from './types';
 
 /**
- * Lets a voter choose a player and confirm. Props: {@link StageProps}.
+ * Lets a voter choose a player and confirm. Props: {@link BallotProps}.
  *
  * Voters cannot choose themselves. A chosen player who leaves is no longer
  * chosen.
@@ -20,7 +20,7 @@ import styles from './styles.module.css';
  * <Ballot stage={stage} />
  * ```
  */
-export default function Ballot({ stage }: StageProps<Phase.Vote>) {
+export default function Ballot({ stage }: BallotProps) {
   const { room, isDisabled, sendCommand } = useRoomContext();
   const [chosenId, setChosenId] = useState('');
   const candidates = room.players.filter(

@@ -1,9 +1,9 @@
-import setSessionStorageItem from 'common/utils/setSessionStorageItem';
 import {
   ConnectionQueryStringKey,
   ConnectionSessionStorageKey,
 } from 'modules/connection/keys';
 import type { Session } from 'modules/connection/types';
+import setSessionStorageItem from './utils/setSessionStorageItem';
 
 /**
  * Saves the seat for a reload and puts the room in the address, which then

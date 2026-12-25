@@ -21,17 +21,18 @@ import type { ShareBarProps } from './types';
 export default function ShareBar({ code }: ShareBarProps) {
   const link = getInvitationLink(code);
   const { status, copy } = useCopy(link);
+  const hasFailed = status === CopyStatus.Failed;
   const isCopied = status === CopyStatus.Copied;
   const Icon = isCopied ? Check : Link;
 
   return (
-    <div className={styles.share}>
+    <>
       <div className={styles.bar}>
         <div className={styles.code}>
           <span>{locales.CODE}</span>
           <strong>{code}</strong>
         </div>
-        <Button variant="secondary" onClick={copy}>
+        <Button className={styles.invite} variant="secondary" onClick={copy}>
           <Icon size={18} aria-hidden="true" />
           {isCopied ? locales.COPIED : locales.INVITE}
         </Button>
@@ -39,7 +40,10 @@ export default function ShareBar({ code }: ShareBarProps) {
           {isCopied && locales.COPIED_STATUS}
         </span>
       </div>
-      {status === CopyStatus.Failed && <ManualCopy link={link} />}
-    </div>
+      <p className={styles.status} role="status">
+        {hasFailed && locales.MANUAL_STATUS}
+      </p>
+      {hasFailed && <ManualCopy link={link} />}
+    </>
   );
 }

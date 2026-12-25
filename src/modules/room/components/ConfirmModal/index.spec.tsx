@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
+import { LogOut } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BannerProps } from 'common/components/Banner/types';
@@ -19,6 +20,7 @@ describe('<ConfirmModal />', async () => {
     description: 'กลับมาเล่นรอบนี้ไม่ได้',
     cancelLabel: 'อยู่ต่อ',
     confirmLabel: 'ออกจากห้อง',
+    pendingTitle: 'กำลังออกจากวง…',
     pendingLabel: 'กำลังออก…',
     failureText: 'ยังยืนยันไม่ได้',
   };
@@ -32,7 +34,7 @@ describe('<ConfirmModal />', async () => {
     <>{children}</>
   ));
   const ButtonSpy = vi.fn<(props: ButtonSpyProps) => ReactNode>(
-    ({ children }) => <>{children}</>,
+    ({ children }) => <span>{children}</span>,
   );
   const ModalSpy = vi.fn<(props: ModalProps) => ReactNode>(({ children }) => (
     <>{children}</>
@@ -113,10 +115,12 @@ describe('<ConfirmModal />', async () => {
             variant: 'danger',
             disabled: false,
             onClick: confirmSpy,
-            children: 'ออกจากห้อง',
+            children: expect.anything(),
           },
           undefined,
         );
+        expect(screen.getByText('ออกจากห้อง')).toBeInstanceOf(HTMLElement);
+        expect(document.querySelector('svg')).toBeNull();
       });
     });
 
@@ -142,6 +146,18 @@ describe('<ConfirmModal />', async () => {
         });
 
         expect(confirmSpy).toHaveBeenCalledExactlyOnceWith();
+      });
+    });
+  });
+
+  describe('confirm button has an icon', () => {
+    describe('display', () => {
+      it('should show it, hidden from screen readers', () => {
+        render(<ConfirmModal {...defaultProps} confirmIcon={LogOut} />);
+
+        const icon = document.querySelector('svg');
+        expect(icon?.classList.contains('lucide-log-out')).toBe(true);
+        expect(icon?.getAttribute('aria-hidden')).toBe('true');
       });
     });
   });
@@ -172,11 +188,11 @@ describe('<ConfirmModal />', async () => {
     });
 
     describe('display', () => {
-      it('should keep the modal busy', () => {
+      it('should keep the modal busy and say so in its title', () => {
         render(<ConfirmModal {...defaultProps} />);
 
         expect(ModalSpy).toHaveBeenCalledExactlyOnceWith(
-          expect.objectContaining({ isBusy: true }),
+          expect.objectContaining({ title: 'กำลังออกจากวง…', isBusy: true }),
           undefined,
         );
       });
@@ -192,9 +208,10 @@ describe('<ConfirmModal />', async () => {
         );
         expect(ButtonSpy).toHaveBeenNthCalledWith(
           2,
-          expect.objectContaining({ disabled: true, children: 'กำลังออก…' }),
+          expect.objectContaining({ disabled: true }),
           undefined,
         );
+        expect(screen.getByText('กำลังออก…')).toBeInstanceOf(HTMLElement);
       });
     });
   });
@@ -219,17 +236,17 @@ describe('<ConfirmModal />', async () => {
         expect(screen.getByText('ยังยืนยันไม่ได้')).toBeInstanceOf(HTMLElement);
       });
 
-      it('should let the player try again', () => {
+      it('should let the player try again or close the dialog', () => {
         render(<ConfirmModal {...defaultProps} />);
 
         expect(ModalSpy).toHaveBeenCalledExactlyOnceWith(
-          expect.objectContaining({ isBusy: false }),
+          expect.objectContaining({ title: 'ออกจากวงนี้?', isBusy: false }),
           undefined,
         );
         expect(ButtonSpy).toHaveBeenCalledTimes(2);
         expect(ButtonSpy).toHaveBeenNthCalledWith(
           1,
-          expect.objectContaining({ disabled: false }),
+          expect.objectContaining({ disabled: false, children: 'ปิดหน้าต่าง' }),
           undefined,
         );
         expect(ButtonSpy).toHaveBeenNthCalledWith(

@@ -6,9 +6,9 @@ import { Category, Phase } from 'modules/connection/constants';
 import type { StageOf } from 'modules/connection/types';
 import RoomContext from 'modules/room/contexts/RoomContext';
 import type { RoomContextValue } from 'modules/room/contexts/RoomContext/types';
-import type { StageProps } from 'modules/room/pages/RoomPage/types';
 import buildPlayer from 'testUtils/buildPlayer';
 import buildRoom from 'testUtils/buildRoom';
+import type { BallotProps } from './components/Ballot/types';
 
 describe('<VoteStage />', async () => {
   const MOCK_STAGE: StageOf<Phase.Vote> = {
@@ -43,7 +43,7 @@ describe('<VoteStage />', async () => {
   }));
   const ButtonSpy = vi.fn((props: ButtonProps) => <>{props.children}</>);
   vi.doMock('common/components/Button', () => ({ default: ButtonSpy }));
-  const BallotSpy = vi.fn<(props: StageProps<Phase.Vote>) => null>(() => null);
+  const BallotSpy = vi.fn<(props: BallotProps) => null>(() => null);
   vi.doMock('./components/Ballot', () => ({ default: BallotSpy }));
 
   const { default: VoteStage } = await import('.');

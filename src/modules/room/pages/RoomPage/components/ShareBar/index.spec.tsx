@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { ButtonProps } from 'common/components/Button/types';
 import type { ManualCopyProps } from './components/ManualCopy/types';
+import styles from './styles.module.css';
 
 describe('<ShareBar />', async () => {
   const copySpy = vi.fn();
@@ -18,13 +19,16 @@ describe('<ShareBar />', async () => {
 
   const { default: ShareBar } = await import('.');
 
+  const statusTexts = () =>
+    screen.getAllByRole('status').map(({ textContent }) => textContent);
+
   describe('normal behavior', () => {
     describe('display', () => {
       it('should show the room code', () => {
         render(<ShareBar code="ABC234" />);
 
         expect(screen.getByText('ABC234')).toBeInstanceOf(HTMLElement);
-        expect(screen.getByRole('status').textContent).toBe('');
+        expect(statusTexts()).toEqual(['', '']);
         expect(ManualCopySpy).not.toHaveBeenCalled();
       });
 
@@ -35,6 +39,7 @@ describe('<ShareBar />', async () => {
         expect(useCopySpy).toHaveBeenCalledExactlyOnceWith('the-link');
         expect(ButtonSpy).toHaveBeenCalledExactlyOnceWith(
           {
+            className: styles.invite,
             variant: 'secondary',
             onClick: copySpy,
             children: expect.anything() as unknown,
@@ -54,16 +59,14 @@ describe('<ShareBar />', async () => {
         render(<ShareBar code="ABC234" />);
 
         expect(screen.getByText('คัดลอกแล้ว')).toBeInstanceOf(HTMLElement);
-        expect(screen.getByRole('status').textContent).toBe(
-          'คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย',
-        );
+        expect(statusTexts()).toEqual(['คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย', '']);
       });
     });
   });
 
   describe('copy failed', () => {
     describe('display', () => {
-      it('should offer the link for manual copying', () => {
+      it('should offer the link for manual copying and announce it', () => {
         useCopySpy.mockReturnValueOnce({ status: 'failed', copy: copySpy });
 
         render(<ShareBar code="ABC234" />);
@@ -72,6 +75,10 @@ describe('<ShareBar />', async () => {
           { link: 'the-link' },
           undefined,
         );
+        expect(statusTexts()).toEqual([
+          '',
+          'เลือกข้อความแล้วคัดลอกลิงก์ด้านล่างให้เพื่อน',
+        ]);
       });
     });
   });

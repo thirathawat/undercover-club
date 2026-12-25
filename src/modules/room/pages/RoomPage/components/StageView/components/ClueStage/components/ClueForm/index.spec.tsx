@@ -54,7 +54,7 @@ describe('<ClueForm />', async () => {
         );
         expect(ButtonSpy).toHaveBeenCalledExactlyOnceWith(
           {
-            className: `${panel.action} ${panel.spaced}`,
+            className: panel.action,
             type: 'submit',
             disabled: true,
             children: expect.anything(),

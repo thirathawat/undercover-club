@@ -299,6 +299,28 @@ describe('GameConnection', async () => {
         });
       });
 
+      describe.each<[string, (socket: FakeSocket) => void]>([
+        ['has no answer', () => vi.advanceTimersByTime(10_000)],
+        ['cannot be read', (socket) => socket.receive({ type: 'chat' })],
+      ])('resuming %s', (_case, fail) => {
+        it('should try again without a problem', () => {
+          recallSeatSpy.mockReturnValue(MOCK_SESSION);
+          const { connection, socket } = connect();
+
+          fail(socket);
+
+          expect(socket.isClosed).toBe(true);
+          expect(connection.getState().problem).toBeUndefined();
+          vi.advanceTimersByTime(500);
+          FakeSocket.latest.open();
+          FakeSocket.latest.receiveText(readMessage('state-lobby'));
+          expect(connection.getState()).toEqual({
+            isBusy: false,
+            place: { at: 'room', isOnline: true, room: MOCK_LOBBY.room },
+          });
+        });
+      });
+
       describe('the server sends the room', () => {
         it.each(MOCK_ROOM_MESSAGES)('should show everything in %s', (name) => {
           const { connection, socket } = connect();
@@ -389,6 +411,58 @@ describe('GameConnection', async () => {
           expect(connection.getState()).toEqual({
             isBusy: false,
             place: { at: 'room', isOnline: true, room: MOCK_LOBBY.room },
+          });
+        });
+      });
+
+      describe('the connection closes at the door while a request runs', () => {
+        it('should clear the problem once the door is reached again', async () => {
+          const { connection, socket } = connect();
+          const entering = connection.send(MOCK_CREATE);
+          socket.close();
+          await expect(entering).resolves.toBe(false);
+          expect(connection.getState().problem).toEqual({
+            code: 'CONNECTION_DROPPED',
+          });
+
+          vi.advanceTimersByTime(500);
+          FakeSocket.latest.open();
+
+          expect(connection.getState()).toEqual({
+            isBusy: false,
+            place: { at: 'door', isOnline: true },
+          });
+        });
+      });
+
+      describe('the player acts while offline', () => {
+        it('should clear the problem once the room is back', async () => {
+          const { connection, socket } = enterRoom();
+          socket.close();
+          await expect(connection.send(MOCK_START)).resolves.toBe(false);
+          expect(connection.getState().problem).toEqual({ code: 'OFFLINE' });
+
+          vi.advanceTimersByTime(500);
+          FakeSocket.latest.open();
+          FakeSocket.latest.receiveText(readMessage('state-lobby'));
+
+          expect(connection.getState().problem).toBeUndefined();
+        });
+      });
+
+      describe('the connection drops after the player was removed', () => {
+        it('should keep saying why once the door is reached again', () => {
+          const { connection, socket } = enterRoom();
+          socket.receiveText(readMessage('removed-by-host'));
+
+          socket.close();
+          vi.advanceTimersByTime(500);
+          FakeSocket.latest.open();
+
+          expect(connection.getState()).toEqual({
+            isBusy: false,
+            problem: { code: 'REMOVED_BY_HOST' },
+            place: { at: 'door', isOnline: true },
           });
         });
       });
@@ -493,6 +567,20 @@ describe('GameConnection', async () => {
           });
           vi.advanceTimersByTime(500);
           expect(FakeSocket.all).toHaveLength(2);
+        });
+
+        it('should keep the problem after the room is back', () => {
+          const { connection, socket } = enterRoom();
+          socket.receive({ type: 'chat' });
+
+          vi.advanceTimersByTime(500);
+          FakeSocket.latest.open();
+          FakeSocket.latest.receiveText(readMessage('state-lobby'));
+
+          expect(connection.getState()).toMatchObject({
+            problem: { code: 'MESSAGE_UNREADABLE' },
+            place: { at: 'room', isOnline: true },
+          });
         });
       });
     });

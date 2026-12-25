@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useRoomContext } from 'modules/room/contexts/RoomContext';
 import * as locales from 'modules/room/locales/history';
 import panel from 'modules/room/pages/RoomPage/styles/panel.module.css';
@@ -25,6 +25,7 @@ export default function HistoryPanel() {
   const { room } = useRoomContext();
   const { history, self } = room;
   const [filter, setFilter] = useState(SHOW_ALL_FILTER);
+  const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const entries = filterHistory({ history, filter });
   const hasHistory = history.length > 0;
@@ -36,9 +37,9 @@ export default function HistoryPanel() {
   };
 
   return (
-    <section className={panel.panel}>
+    <section className={panel.panel} aria-labelledby={titleId}>
       <div className={panel.header}>
-        <h2 ref={titleRef} tabIndex={-1}>
+        <h2 ref={titleRef} id={titleId} tabIndex={-1}>
           {locales.TITLE}
         </h2>
         <span className={panel.count}>{locales.COUNT(history.length)}</span>

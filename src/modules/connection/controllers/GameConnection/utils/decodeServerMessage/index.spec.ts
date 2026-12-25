@@ -8,9 +8,12 @@ describe('decodeServerMessage()', async () => {
   const readMessage = (name: string): string =>
     readFileSync(`${MOCK_MESSAGES}/${name}.json`, 'utf8');
   const parseJsonSpy = vi.fn<(text: string) => unknown>();
-  vi.doMock('modules/connection/utils/parseJson', () => ({
-    default: parseJsonSpy,
-  }));
+  vi.doMock(
+    'modules/connection/controllers/GameConnection/utils/parseJson',
+    () => ({
+      default: parseJsonSpy,
+    }),
+  );
 
   const { default: decodeServerMessage } = await import('.');
 

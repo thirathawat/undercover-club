@@ -27,9 +27,6 @@
   border-radius: 50%;
   background: currentColor;
 }
-.connection[data-online='true'] .dot {
-  background: var(--md-sys-color-primary);
-}
 @media (width > 22rem) {
   .rulesLabel {
     display: inline;

@@ -1,24 +1,24 @@
-import { RequestType, type Phase } from 'modules/connection/constants';
+import { RequestType } from 'modules/connection/constants';
 import { useRoomContext } from 'modules/room/contexts/RoomContext';
+import * as locales from 'modules/room/locales/result';
 import GuessOutcome from 'modules/room/pages/RoomPage/components/StageView/components/GuessOutcome';
 import HostAction from 'modules/room/pages/RoomPage/components/StageView/components/HostAction';
 import VoteTally from 'modules/room/pages/RoomPage/components/StageView/components/VoteTally';
-import * as locales from 'modules/room/locales/result';
 import panel from 'modules/room/pages/RoomPage/styles/stagePanel.module.css';
-import type { StageProps } from 'modules/room/pages/RoomPage/types';
 import EliminationResult from './components/EliminationResult';
 import TieResult from './components/TieResult';
 import hasRunoff from './utils/hasRunoff';
+import type { ResultStageProps } from './types';
 
 /**
- * Shows who was voted out, or a tie. Props: {@link StageProps}.
+ * Shows who was voted out, or a tie. Props: {@link ResultStageProps}.
  *
  * @example States
  * ```tsx
  * <ResultStage stage={stage} />
  * ```
  */
-export default function ResultStage({ stage }: StageProps<Phase.Result>) {
+export default function ResultStage({ stage }: ResultStageProps) {
   const { room, sendCommand } = useRoomContext();
   const { players } = room;
   const { counts, eliminated, guess } = stage.result;

@@ -5,12 +5,15 @@ describe('recallSeat()', async () => {
 
   const getSessionStorageItemSpy = vi.fn<(key: string) => string | undefined>();
   const parseJsonSpy = vi.fn<(text: string) => unknown>();
-  vi.doMock('common/utils/getSessionStorageItem', () => ({
+  vi.doMock('./utils/getSessionStorageItem', () => ({
     default: getSessionStorageItemSpy,
   }));
-  vi.doMock('modules/connection/utils/parseJson', () => ({
-    default: parseJsonSpy,
-  }));
+  vi.doMock(
+    'modules/connection/controllers/GameConnection/utils/parseJson',
+    () => ({
+      default: parseJsonSpy,
+    }),
+  );
 
   const { default: recallSeat } = await import('.');
 

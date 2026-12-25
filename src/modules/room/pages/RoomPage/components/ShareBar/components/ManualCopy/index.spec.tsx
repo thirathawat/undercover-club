@@ -22,9 +22,6 @@ describe('<ManualCopy />', async () => {
         expect(input.readOnly).toBe(true);
         expect(useSelectOnMountSpy).toHaveBeenCalledExactlyOnceWith();
         expect(MOCK_REF.current).toBe(input);
-        expect(screen.getByRole('status').textContent).toBe(
-          'เลือกข้อความแล้วคัดลอกลิงก์ด้านล่างให้เพื่อน',
-        );
       });
     });
   });

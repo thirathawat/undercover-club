@@ -74,7 +74,7 @@ go test ./internal/protocol -update
 
 ```
 src/client       starts the app, global styles
-src/common       components, hooks and utils without game knowledge
+src/common       components and hooks without game knowledge
 src/modules
   connection     socket, seat, decoding, state of the connection
   root           app shell

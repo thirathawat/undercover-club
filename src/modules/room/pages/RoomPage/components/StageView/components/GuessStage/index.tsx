@@ -1,18 +1,17 @@
 import Avatar from 'common/components/Avatar';
 import { AvatarSize } from 'common/components/Avatar/constants';
-import type { Phase } from 'modules/connection/constants';
 import { useRoomContext } from 'modules/room/contexts/RoomContext';
 import * as locales from 'modules/room/locales/guess';
 import panel from 'modules/room/pages/RoomPage/styles/stagePanel.module.css';
-import type { StageProps } from 'modules/room/pages/RoomPage/types';
 import findPlayer from 'modules/room/utils/findPlayer';
 import isViewerHost from 'modules/room/utils/isViewerHost';
 import GuessForm from './components/GuessForm';
 import SkipGuess from './components/SkipGuess';
+import type { GuessStageProps } from './types';
 
 /**
  * Gives an eliminated White Guy one guess while the others wait.
- * Props: {@link StageProps}.
+ * Props: {@link GuessStageProps}.
  *
  * The host can skip a guesser who is disconnected.
  *
@@ -21,7 +20,7 @@ import SkipGuess from './components/SkipGuess';
  * <GuessStage stage={stage} />
  * ```
  */
-export default function GuessStage({ stage }: StageProps<Phase.Guess>) {
+export default function GuessStage({ stage }: GuessStageProps) {
   const { room } = useRoomContext();
   const { players, self } = room;
   const { eliminated } = stage.result;
@@ -48,7 +47,7 @@ export default function GuessStage({ stage }: StageProps<Phase.Guess>) {
           <GuessForm />
         </div>
       ) : (
-        <span className={`${panel.waiting} ${panel.spaced}`}>
+        <span className={`${panel.waiting} ${panel.spaced}`} role="status">
           {locales.WAITING}
         </span>
       )}

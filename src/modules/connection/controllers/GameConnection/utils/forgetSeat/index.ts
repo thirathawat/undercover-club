@@ -1,5 +1,5 @@
-import removeSessionStorageItem from 'common/utils/removeSessionStorageItem';
 import { ConnectionSessionStorageKey } from 'modules/connection/keys';
+import removeSessionStorageItem from './utils/removeSessionStorageItem';
 
 /**
  * Removes the saved seat.

@@ -67,7 +67,7 @@ export default function GuessForm() {
         onChange={setDraft}
       />
       <Button
-        className={`${panel.action} ${panel.spaced}`}
+        className={panel.action}
         type="submit"
         disabled={isDisabled || !guess}
       >

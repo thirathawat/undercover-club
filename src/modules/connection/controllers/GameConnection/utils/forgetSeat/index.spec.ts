@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 describe('forgetSeat()', async () => {
   const removeSessionStorageItemSpy = vi.fn<(key: string) => void>();
-  vi.doMock('common/utils/removeSessionStorageItem', () => ({
+  vi.doMock('./utils/removeSessionStorageItem', () => ({
     default: removeSessionStorageItemSpy,
   }));
 

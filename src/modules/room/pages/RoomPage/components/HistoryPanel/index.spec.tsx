@@ -69,6 +69,9 @@ describe('<HistoryPanel />', async () => {
           },
           undefined,
         );
+        expect(screen.getByRole('region', { name: 'สมุดคำใบ้' })).toBeInstanceOf(
+          HTMLElement,
+        );
         expect(screen.getByText('2 คำใบ้')).toBeInstanceOf(HTMLElement);
         expect(
           screen

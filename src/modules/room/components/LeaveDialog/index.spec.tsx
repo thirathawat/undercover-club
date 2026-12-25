@@ -1,7 +1,8 @@
 import { render } from '@testing-library/react';
+import { LogOut } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ConfirmModalProps } from 'common/components/ConfirmModal/types';
+import type { ConfirmModalProps } from 'modules/room/components/ConfirmModal/types';
 import type { UseLeaveDialogInfoReturn } from './hooks/useLeaveDialogInfo/types';
 
 describe('<LeaveDialog />', async () => {
@@ -20,7 +21,7 @@ describe('<LeaveDialog />', async () => {
   vi.doMock('modules/room/hooks/useLeaveDialog', () => ({
     default: () => ({ closeLeaveDialog: closeLeaveDialogSpy }),
   }));
-  vi.doMock('common/components/ConfirmModal', () => ({
+  vi.doMock('modules/room/components/ConfirmModal', () => ({
     default: ConfirmModalSpy,
   }));
 
@@ -43,6 +44,8 @@ describe('<LeaveDialog />', async () => {
               'ถ้าเกมเริ่มแล้ว คุณจะออกจากเกมทันทีและกลับมาเล่นรอบนี้ไม่ได้ ประวัติคำใบ้ของคุณยังอยู่ให้เพื่อนดู',
             cancelLabel: 'อยู่ต่อ',
             confirmLabel: 'ออกจากห้อง',
+            confirmIcon: LogOut,
+            pendingTitle: 'กำลังออกจากห้อง…',
             pendingLabel: 'กำลังออกจากห้อง…',
             failureText:
               'ยังยืนยันการออกจากห้องไม่ได้ ปิดหน้าต่างเพื่อตรวจสถานะห้องก่อนลองอีกครั้ง',

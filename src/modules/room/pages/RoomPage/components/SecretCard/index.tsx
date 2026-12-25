@@ -34,7 +34,9 @@ export default function SecretCard({ secret, isNeutral }: SecretCardProps) {
       <Fingerprint size={28} strokeWidth={1.5} aria-hidden="true" />
       <div className={styles.content}>
         <span>{wording.label}</span>
-        <strong>{isRevealed ? content : locales.CONCEALED}</strong>
+        <strong data-concealed={!isRevealed}>
+          {isRevealed ? content : locales.CONCEALED}
+        </strong>
       </div>
       <Button className={styles.toggle} variant="secondary" onClick={toggle}>
         <Icon size={18} aria-hidden="true" />

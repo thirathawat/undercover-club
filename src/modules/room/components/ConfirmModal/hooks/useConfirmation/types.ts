@@ -1,4 +1,4 @@
-import type { ConfirmModalProps } from 'common/components/ConfirmModal/types';
+import type { ConfirmModalProps } from 'modules/room/components/ConfirmModal/types';
 
 /** Input of `useConfirmation()`. */
 export type UseConfirmationParams = Pick<

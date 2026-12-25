@@ -14,5 +14,6 @@
   font-weight: 500;
 }
 .empty p {
+  white-space: pre-line;
   font-size: var(--md-sys-typescale-body-medium-size);
 }

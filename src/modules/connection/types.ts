@@ -60,9 +60,6 @@ export interface Problem {
   limit?: number;
 }
 
-/** A fixed text, or one that names the limit. */
-export type ProblemText = string | ((limit: number) => string);
-
 /** A way into a room, sent without being seated. */
 export type EntryRequest =
   | { type: RequestType.Create; name: string; avatar: number; pin: string }

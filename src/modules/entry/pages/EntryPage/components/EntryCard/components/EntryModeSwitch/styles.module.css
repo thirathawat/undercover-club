@@ -24,6 +24,9 @@
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
 }
+.switch button:disabled {
+  opacity: 0.5;
+}
 .switch button:focus-visible {
   outline-offset: -4px;
 }

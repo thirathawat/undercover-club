@@ -14,6 +14,7 @@ import ShareBar from './components/ShareBar';
 import StageView from './components/StageView';
 import { NO_WHITE_GUY, RoomView } from './constants';
 import useViewFocus from './hooks/useViewFocus';
+import { VIEW_ID_MAPPER } from './mappers';
 import styles from './styles.module.css';
 import type { RoomPageProps } from './types';
 
@@ -61,7 +62,11 @@ export default function RoomPage({
           <ShareBar code={room.code} />
         </div>
         <div className={styles.views} ref={viewsRef} data-view={view}>
-          <div className={styles.play} data-panel={RoomView.Play}>
+          <div
+            className={styles.play}
+            id={VIEW_ID_MAPPER[RoomView.Play]}
+            data-panel={RoomView.Play}
+          >
             {view === RoomView.Play &&
               stage.phase !== Phase.Finished &&
               secret.kind !== SecretKind.None && (
@@ -79,10 +84,18 @@ export default function RoomPage({
               />
             )}
           </div>
-          <div className={styles.history} data-panel={RoomView.History}>
+          <div
+            className={styles.history}
+            id={VIEW_ID_MAPPER[RoomView.History]}
+            data-panel={RoomView.History}
+          >
             <HistoryPanel />
           </div>
-          <div className={styles.people} data-panel={RoomView.People}>
+          <div
+            className={styles.people}
+            id={VIEW_ID_MAPPER[RoomView.People]}
+            data-panel={RoomView.People}
+          >
             <PeoplePanel />
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { LocalProblemCode, RefusalCode } from 'modules/connection/constants';
-import * as locales from 'modules/connection/locales';
-import type { Problem, ProblemText } from 'modules/connection/types';
+import type { Problem } from 'modules/connection/types';
+import * as locales from 'modules/root/pages/RootPage/locales';
+import type { ProblemText } from './types';
 
 export const PROBLEM_TEXT_MAPPER: Record<Problem['code'], ProblemText> = {
   [RefusalCode.TextLength]: locales.TEXT_LENGTH,
@@ -41,7 +42,7 @@ export const PROBLEM_TEXT_MAPPER: Record<Problem['code'], ProblemText> = {
   [RefusalCode.AlreadyInRoom]: locales.ALREADY_IN_ROOM,
   [RefusalCode.ServerFull]: locales.SERVER_FULL,
   [RefusalCode.Unexpected]: locales.UNEXPECTED,
-  [LocalProblemCode.Offline]: locales.OFFLINE,
+  [LocalProblemCode.Offline]: locales.REQUEST_OFFLINE,
   [LocalProblemCode.ConnectionDropped]: locales.CONNECTION_DROPPED,
   [LocalProblemCode.RequestTimedOut]: locales.REQUEST_TIMED_OUT,
   [LocalProblemCode.MessageUnreadable]: locales.MESSAGE_UNREADABLE,

@@ -24,6 +24,7 @@ describe('<NavigationItem />', () => {
         const button = screen.getByRole('button', { name: 'ผู้เล่น' });
         expect(button.textContent).toBe('ผู้เล่น');
         expect(button.getAttribute('aria-current')).toBeNull();
+        expect(button.getAttribute('aria-controls')).toBe('people-view');
       });
     });
 

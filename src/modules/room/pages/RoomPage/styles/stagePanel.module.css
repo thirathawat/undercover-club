@@ -25,6 +25,10 @@
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
 }
+.round[data-own-turn='true'] {
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+}
 .symbol {
   display: grid;
   place-items: center;
@@ -73,6 +77,12 @@
   align-items: center;
   width: 100%;
 }
+.form .action {
+  margin-block-start: var(--md-sys-space-4);
+}
+.form .footnote {
+  margin-block-start: var(--md-sys-space-3);
+}
 .choices {
   display: grid;
   gap: var(--md-sys-space-3);
@@ -90,5 +100,8 @@
   }
   .action {
     max-width: 360px;
+  }
+  .form .action {
+    max-width: none;
   }
 }

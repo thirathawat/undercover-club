@@ -67,7 +67,9 @@ describe('<ClueStage />', async () => {
           { index: 3, size: AvatarSize.Large },
           undefined,
         );
-        expect(screen.getByText('รอบ 2 · ให้คำใบ้')).toBeInstanceOf(HTMLElement);
+        expect(screen.getByText('รอบ 2 · ให้คำใบ้').dataset.ownTurn).toBe(
+          'false',
+        );
         expect(
           screen
             .getByRole('heading', { name: 'ตาของ ชื่อ-b' })
@@ -98,6 +100,7 @@ describe('<ClueStage />', async () => {
         expect(
           screen.getByText('พิมพ์หนึ่งคำหรือประโยคสั้น ๆ โดยไม่เฉลยคำลับ'),
         ).toBeInstanceOf(HTMLElement);
+        expect(screen.getByText('รอบ 2 · ให้คำใบ้').dataset.ownTurn).toBe('true');
         expect(ClueFormSpy).toHaveBeenCalledExactlyOnceWith({}, undefined);
       });
     });

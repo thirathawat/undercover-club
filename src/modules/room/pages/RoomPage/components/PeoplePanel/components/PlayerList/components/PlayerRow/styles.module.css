@@ -22,8 +22,13 @@
   overflow-wrap: anywhere;
 }
 .status {
+  display: block;
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
+}
+.status[data-speaking='true'] {
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
 }
 .remove {
   color: var(--md-sys-color-error);

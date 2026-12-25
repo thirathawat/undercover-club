@@ -1,8 +1,8 @@
-import ConfirmModal from 'common/components/ConfirmModal';
 import { Phase, RequestType } from 'modules/connection/constants';
+import ConfirmModal from 'modules/room/components/ConfirmModal';
 import { useRoomContext } from 'modules/room/contexts/RoomContext';
 import useRemovePlayerDialog from 'modules/room/hooks/useRemovePlayerDialog';
-import * as locales from 'modules/room/locales';
+import * as locales from 'modules/room/locales/dialogs';
 import useRemovalTarget from './hooks/useRemovalTarget';
 import type { RemovePlayerDialogProps } from './types';
 
@@ -40,6 +40,7 @@ export default function RemovePlayerDialog({
       }
       cancelLabel={locales.REMOVE_CANCEL}
       confirmLabel={locales.REMOVE_CONFIRM}
+      pendingTitle={locales.REMOVE_PENDING_TITLE(player.name)}
       pendingLabel={locales.REMOVE_PENDING}
       failureText={locales.REMOVE_FAILURE}
       isConfirmDisabled={isDisabled}

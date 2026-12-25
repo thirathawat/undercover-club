@@ -2,6 +2,7 @@ import Banner from 'common/components/Banner';
 import { BannerTone } from 'common/components/Banner/constants';
 import Button from 'common/components/Button';
 import Modal from 'common/components/Modal';
+import { CLOSE_DIALOG } from 'modules/room/locales/dialogs';
 import useConfirmation from './hooks/useConfirmation';
 import styles from './styles.module.css';
 import type { ConfirmModalProps } from './types';
@@ -10,7 +11,8 @@ import type { ConfirmModalProps } from './types';
  * Asks before an action that cannot be undone. Props: {@link ConfirmModalProps}.
  *
  * `onConfirm` runs once per press; the dialog cannot be closed meanwhile. It
- * calls `onClose` after a success and stays open with `failureText` otherwise.
+ * calls `onClose` after a success. Otherwise it stays open with `failureText`,
+ * and the cancel button offers to close the dialog.
  *
  * @example States
  * ```tsx
@@ -28,6 +30,8 @@ export default function ConfirmModal({
   description,
   cancelLabel,
   confirmLabel,
+  confirmIcon: ConfirmIcon,
+  pendingTitle,
   pendingLabel,
   failureText,
   onConfirm,
@@ -40,7 +44,11 @@ export default function ConfirmModal({
   });
 
   return (
-    <Modal title={title} isBusy={isPending} onClose={onClose}>
+    <Modal
+      title={isPending ? pendingTitle : title}
+      isBusy={isPending}
+      onClose={onClose}
+    >
       <p className={styles.description}>{description}</p>
       {hasFailed && (
         <Banner className={styles.failure} tone={BannerTone.Error}>
@@ -49,7 +57,7 @@ export default function ConfirmModal({
       )}
       <div className={styles.actions}>
         <Button variant="secondary" disabled={isPending} onClick={onClose}>
-          {cancelLabel}
+          {hasFailed ? CLOSE_DIALOG : cancelLabel}
         </Button>
         <Button
           variant="danger"
@@ -57,6 +65,7 @@ export default function ConfirmModal({
           onClick={confirm}
         >
           {isPending ? pendingLabel : confirmLabel}
+          {ConfirmIcon && <ConfirmIcon size={17} aria-hidden="true" />}
         </Button>
       </div>
     </Modal>

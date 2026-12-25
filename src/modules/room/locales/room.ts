@@ -3,7 +3,7 @@ import type { GameRoundParams } from './types';
 
 export const ROOM_TITLE = 'ห้องของเรา';
 export const INVITATION = 'ชวนเพื่อนเข้าห้องเดียวกัน';
-/** Names a game before its first round. */
+/** Names a game. */
 export const GAME = (game: number): string => `เกม ${game}`;
 /** Names a game and its round. */
 export const GAME_ROUND = ({ game, round }: GameRoundParams): string =>

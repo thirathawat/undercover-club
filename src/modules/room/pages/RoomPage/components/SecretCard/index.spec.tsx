@@ -32,6 +32,7 @@ describe('<SecretCard />', async () => {
         expect(
           screen.getByRole('region', { name: 'คำลับส่วนตัว' }).textContent,
         ).toBe('คำลับของคุณ••••••ดูคำลับ');
+        expect(screen.getByText('••••••').dataset.concealed).toBe('true');
         expect(useRevealSpy).toHaveBeenCalledExactlyOnceWith();
       });
 
@@ -80,6 +81,9 @@ describe('<SecretCard />', async () => {
           render(<SecretCard {...props} />);
 
           expect(screen.getByRole('region').textContent).toBe(text);
+          expect(document.querySelector('strong')?.dataset.concealed).toBe(
+            'false',
+          );
         });
       });
     });

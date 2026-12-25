@@ -1,6 +1,6 @@
 import { safeParse } from 'valibot';
 import { SERVER_MESSAGE_SCHEMA } from 'modules/connection/constants';
-import parseJson from 'modules/connection/utils/parseJson';
+import parseJson from 'modules/connection/controllers/GameConnection/utils/parseJson';
 import type { DecodeServerMessageReturn } from './types';
 
 /**

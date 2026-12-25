@@ -1,23 +1,23 @@
 import { Trophy } from 'lucide-react';
-import { RequestType, type Phase } from 'modules/connection/constants';
+import { RequestType } from 'modules/connection/constants';
 import { useRoomContext } from 'modules/room/contexts/RoomContext';
-import HostAction from 'modules/room/pages/RoomPage/components/StageView/components/HostAction';
 import * as locales from 'modules/room/locales/finished';
+import HostAction from 'modules/room/pages/RoomPage/components/StageView/components/HostAction';
 import panel from 'modules/room/pages/RoomPage/styles/stagePanel.module.css';
-import type { StageProps } from 'modules/room/pages/RoomPage/types';
 import LastVote from './components/LastVote';
 import { WINNER_TEXT_MAPPER } from './mappers';
 import styles from './styles.module.css';
+import type { FinishedStageProps } from './types';
 
 /**
- * Names the winner and reveals both words. Props: {@link StageProps}.
+ * Names the winner and reveals both words. Props: {@link FinishedStageProps}.
  *
  * @example States
  * ```tsx
  * <FinishedStage stage={stage} />
  * ```
  */
-export default function FinishedStage({ stage }: StageProps<Phase.Finished>) {
+export default function FinishedStage({ stage }: FinishedStageProps) {
   const { room, sendCommand } = useRoomContext();
   const { winner, words, lastVote } = stage;
   const { title, description } = WINNER_TEXT_MAPPER[winner];

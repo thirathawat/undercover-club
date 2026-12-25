@@ -38,7 +38,7 @@ export default function ClueForm() {
         onChange={setDraft}
       />
       <Button
-        className={`${panel.action} ${panel.spaced}`}
+        className={panel.action}
         type="submit"
         disabled={isDisabled || !clue}
       >

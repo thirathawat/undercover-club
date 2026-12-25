@@ -102,23 +102,6 @@ describe('<AppHeader />', async () => {
   });
 
   describe.each`
-    name              | place                                                         | isOnline
-    ${'online door'}  | ${{ at: PlaceKind.Door, isOnline: true }}                     | ${'true'}
-    ${'offline door'} | ${{ at: PlaceKind.Door, isOnline: false }}                    | ${'false'}
-    ${'returning'}    | ${{ at: PlaceKind.Returning, isOnline: false }}               | ${'false'}
-    ${'online room'}  | ${{ at: PlaceKind.Room, isOnline: true, room: buildRoom() }}  | ${'true'}
-    ${'offline room'} | ${{ at: PlaceKind.Room, isOnline: false, room: buildRoom() }} | ${'false'}
-  `('place is $name', ({ place, isOnline }) => {
-    describe('display', () => {
-      it('should mark whether the connection is up', () => {
-        render(<AppHeader place={place} />);
-
-        expect(screen.getByText('ป้าย').dataset.online).toBe(isOnline);
-      });
-    });
-  });
-
-  describe.each`
     isOnline
     ${true}
     ${false}

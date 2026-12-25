@@ -22,6 +22,9 @@
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+.content strong[data-concealed='true'] {
+  letter-spacing: 0.15em;
+}
 .toggle {
   padding-inline: var(--md-sys-space-4);
   background: transparent;

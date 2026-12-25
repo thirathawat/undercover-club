@@ -41,6 +41,12 @@ describe('getProblemText()', () => {
     );
   });
 
+  it('should not promise a room when a request is sent offline', () => {
+    expect(getProblemText({ code: LocalProblemCode.Offline })).toBe(
+      'การเชื่อมต่อหลุด กำลังเชื่อมต่อใหม่',
+    );
+  });
+
   it('should put the longest length in the text length refusal', () => {
     expect(getProblemText({ code: RefusalCode.TextLength, limit: 80 })).toBe(
       'ข้อความต้องมี 1–80 ตัวอักษร',

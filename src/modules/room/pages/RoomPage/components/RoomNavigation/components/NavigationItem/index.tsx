@@ -1,3 +1,4 @@
+import { VIEW_ID_MAPPER } from 'modules/room/pages/RoomPage/mappers';
 import styles from './styles.module.css';
 import type { NavigationItemProps } from './types';
 
@@ -31,6 +32,7 @@ export default function NavigationItem({
     <button
       className={styles.item}
       type="button"
+      aria-controls={VIEW_ID_MAPPER[view]}
       aria-current={isCurrent ? 'page' : undefined}
       onClick={handleClick}
     >

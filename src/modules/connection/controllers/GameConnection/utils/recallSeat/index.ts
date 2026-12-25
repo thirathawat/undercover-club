@@ -1,8 +1,8 @@
 import { safeParse } from 'valibot';
-import getSessionStorageItem from 'common/utils/getSessionStorageItem';
 import { SESSION_SCHEMA } from 'modules/connection/constants';
+import parseJson from 'modules/connection/controllers/GameConnection/utils/parseJson';
 import { ConnectionSessionStorageKey } from 'modules/connection/keys';
-import parseJson from 'modules/connection/utils/parseJson';
+import getSessionStorageItem from './utils/getSessionStorageItem';
 import type { RecallSeatReturn } from './types';
 
 /**

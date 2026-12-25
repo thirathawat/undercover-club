@@ -74,8 +74,8 @@ describe('<GuessStage />', async () => {
         expect(
           screen.getByText('ชื่อ-b ถูกโหวตออกและกำลังทายคำลับของพลเมือง'),
         ).toBeInstanceOf(HTMLElement);
-        expect(screen.getByText('รอ White Guy ส่งคำตอบสุดท้าย')).toBeInstanceOf(
-          HTMLElement,
+        expect(screen.getByRole('status').textContent).toBe(
+          'รอ White Guy ส่งคำตอบสุดท้าย',
         );
         expect(GuessFormSpy).not.toHaveBeenCalled();
         expect(SkipGuessSpy).not.toHaveBeenCalled();

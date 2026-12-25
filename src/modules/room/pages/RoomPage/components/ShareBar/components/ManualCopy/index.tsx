@@ -1,5 +1,5 @@
+import { Copy } from 'lucide-react';
 import { useId } from 'react';
-import field from 'common/styles/field.module.css';
 import * as locales from 'modules/room/locales/share';
 import useSelectOnMount from './hooks/useSelectOnMount';
 import styles from './styles.module.css';
@@ -20,11 +20,9 @@ export default function ManualCopy({ link }: ManualCopyProps) {
 
   return (
     <div className={styles.manual}>
-      <p role="status">{locales.MANUAL_STATUS}</p>
-      <label className={field.label} htmlFor={inputId}>
-        {locales.LINK}
-      </label>
+      <label htmlFor={inputId}>{locales.LINK}</label>
       <input ref={inputRef} id={inputId} value={link} readOnly />
+      <Copy size={18} aria-hidden="true" />
     </div>
   );
 }

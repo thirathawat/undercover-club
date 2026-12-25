@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SetSessionStorageItemParams } from 'common/utils/setSessionStorageItem/types';
+import type { SetSessionStorageItemParams } from './utils/setSessionStorageItem/types';
 
 describe('rememberSeat()', async () => {
   const MOCK_SESSION = { code: 'ABC234', playerId: 'p1', token: 'secret' };
 
   const setSessionStorageItemSpy =
     vi.fn<(params: SetSessionStorageItemParams) => boolean>();
-  vi.doMock('common/utils/setSessionStorageItem', () => ({
+  vi.doMock('./utils/setSessionStorageItem', () => ({
     default: setSessionStorageItemSpy,
   }));
 

@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import type { ConfirmModalProps } from 'common/components/ConfirmModal/types';
 import { Phase } from 'modules/connection/constants';
+import type { ConfirmModalProps } from 'modules/room/components/ConfirmModal/types';
 import RoomContext from 'modules/room/contexts/RoomContext';
 import type { RoomContextValue } from 'modules/room/contexts/RoomContext/types';
 import buildPlayer from 'testUtils/buildPlayer';
@@ -24,7 +24,7 @@ describe('<RemovePlayerDialog />', async () => {
   vi.doMock('./hooks/useRemovalTarget', () => ({
     default: useRemovalTargetSpy,
   }));
-  vi.doMock('common/components/ConfirmModal', () => ({
+  vi.doMock('modules/room/components/ConfirmModal', () => ({
     default: ConfirmModalSpy,
   }));
 
@@ -60,6 +60,7 @@ describe('<RemovePlayerDialog />', async () => {
             description: 'เพื่อนต้องเข้าห้องใหม่หากต้องการกลับมาเล่น',
             cancelLabel: 'ยกเลิก',
             confirmLabel: 'นำออกจากห้อง',
+            pendingTitle: 'กำลังนำ ชื่อ-b ออกจากห้อง…',
             pendingLabel: 'กำลังนำออก…',
             failureText: 'ยังยืนยันการนำออกไม่ได้ ปิดหน้าต่างเพื่อตรวจรายชื่อก่อนลองอีกครั้ง',
             isConfirmDisabled: false,

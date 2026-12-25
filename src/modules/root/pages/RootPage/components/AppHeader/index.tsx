@@ -29,11 +29,7 @@ export default function AppHeader({ place }: AppHeaderProps) {
     <header className={styles.header}>
       <Brand />
       <div className={styles.actions}>
-        <span
-          className={styles.connection}
-          data-online={place.isOnline}
-          aria-hidden="true"
-        >
+        <span className={styles.connection} aria-hidden="true">
           <span className={styles.dot} />
           {label}
         </span>

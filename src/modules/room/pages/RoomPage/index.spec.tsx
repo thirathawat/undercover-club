@@ -182,6 +182,11 @@ describe('<RoomPage />', async () => {
             view.getAttribute('data-panel'),
           ),
         ).toEqual(['play', 'history', 'people']);
+        expect(Array.from(views?.children ?? [], ({ id }) => id)).toEqual([
+          'play-view',
+          'history-view',
+          'people-view',
+        ]);
         expect(MOCK_PAGE_REF.current?.contains(MOCK_VIEWS_REF.current)).toBe(
           true,
         );

@@ -1,5 +1,6 @@
 import { Category, Phase } from 'modules/connection/constants';
 import * as locales from 'modules/room/locales/room';
+import { RoomView } from './constants';
 
 export const PHASE_TEXT_MAPPER: Record<Phase, string> = {
   [Phase.Lobby]: locales.LOBBY_PHASE,
@@ -16,4 +17,11 @@ export const CATEGORY_TEXT_MAPPER: Record<Category, string> = {
   [Category.Food]: locales.FOOD,
   [Category.Places]: locales.PLACES,
   [Category.Things]: locales.THINGS,
+};
+
+/** Element IDs, which tie each navigation button to the view it opens. */
+export const VIEW_ID_MAPPER: Record<RoomView, string> = {
+  [RoomView.Play]: 'play-view',
+  [RoomView.History]: 'history-view',
+  [RoomView.People]: 'people-view',
 };

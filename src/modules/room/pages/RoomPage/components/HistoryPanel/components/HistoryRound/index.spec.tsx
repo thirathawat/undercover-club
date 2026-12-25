@@ -29,7 +29,7 @@ describe('<HistoryRound />', async () => {
         );
 
         expect(
-          screen.getByRole('heading', { name: 'เกม 2 · รอบ 3' }),
+          screen.getByRole('heading', { name: 'เกม 2 รอบ 3' }),
         ).toBeInstanceOf(HTMLElement);
         expect(HistoryEntryItemSpy).toHaveBeenCalledTimes(2);
         expect(HistoryEntryItemSpy).toHaveBeenNthCalledWith(

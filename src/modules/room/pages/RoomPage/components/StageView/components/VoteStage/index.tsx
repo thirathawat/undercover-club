@@ -1,19 +1,19 @@
 import { ShieldCheck, Vote } from 'lucide-react';
 import Button from 'common/components/Button';
-import { RequestType, type Phase } from 'modules/connection/constants';
+import { RequestType } from 'modules/connection/constants';
 import { useRoomContext } from 'modules/room/contexts/RoomContext';
-import { NO_WHITE_GUY } from 'modules/room/pages/RoomPage/constants';
 import * as locales from 'modules/room/locales/vote';
+import { NO_WHITE_GUY } from 'modules/room/pages/RoomPage/constants';
 import panel from 'modules/room/pages/RoomPage/styles/stagePanel.module.css';
-import type { StageProps } from 'modules/room/pages/RoomPage/types';
 import getViewer from 'modules/room/utils/getViewer';
 import isViewerHost from 'modules/room/utils/isViewerHost';
 import Ballot from './components/Ballot';
 import { MINIMUM_VOTES_TO_CLOSE } from './constants';
 import styles from './styles.module.css';
+import type { VoteStageProps } from './types';
 
 /**
- * Lets living players vote and shows how many have. Props: {@link StageProps}.
+ * Lets living players vote and shows how many have. Props: {@link VoteStageProps}.
  *
  * The host can close a vote that a disconnected player holds up.
  *
@@ -22,7 +22,7 @@ import styles from './styles.module.css';
  * <VoteStage stage={stage} />
  * ```
  */
-export default function VoteStage({ stage }: StageProps<Phase.Vote>) {
+export default function VoteStage({ stage }: VoteStageProps) {
   const { room, isDisabled, sendCommand } = useRoomContext();
   const { players, round, settings } = room;
   const { alive } = getViewer(room);
