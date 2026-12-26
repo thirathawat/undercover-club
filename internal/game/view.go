@@ -148,7 +148,11 @@ func (r *Room) View(id PlayerID) (View, error) {
 
 func (r *Room) publicView(p *player) PlayerView {
 	view := PlayerView{
-		ID: p.id, Name: p.name, Avatar: p.avatar, Connected: p.connected, Alive: p.alive,
+		ID:        p.id,
+		Name:      p.name,
+		Avatar:    p.avatar,
+		Connected: p.connected,
+		Alive:     p.alive,
 	}
 	if s, ok := r.stage.(*revealStage); ok {
 		view.Ready = s.ready[p.id]

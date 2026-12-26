@@ -33,7 +33,11 @@ func TestMessagesMatchTheSharedSamples(t *testing.T) {
 
 	state := func(stage game.StageView, secret game.Secret) State {
 		return NewState(game.View{
-			Code: "ABC234", HostID: "p1", StageID: "s1", Game: 1, Round: 2,
+			Code:     "ABC234",
+			HostID:   "p1",
+			StageID:  "s1",
+			Game:     1,
+			Round:    2,
 			Settings: game.Settings{Category: game.CategoryMix, Undercovers: 1, WhiteGuys: 1},
 			Players:  players,
 			Self:     game.SelfView{ID: "p1", Secret: secret},
@@ -48,7 +52,9 @@ func TestMessagesMatchTheSharedSamples(t *testing.T) {
 	revealed := state(game.RevealView{}, word)
 	revealed.Room.Players[0].Ready = true
 	lobby := NewState(game.View{
-		Code: "ABC234", HostID: "p1", StageID: "s1",
+		Code:     "ABC234",
+		HostID:   "p1",
+		StageID:  "s1",
 		Settings: game.Settings{Category: game.CategoryMix, Undercovers: 1},
 		Players:  players[:1],
 		Self:     game.SelfView{ID: "p1", Secret: game.Secret{Kind: game.SecretNone}},
