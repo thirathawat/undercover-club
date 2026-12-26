@@ -46,7 +46,9 @@ func NewRefusal(id string, err error) Reply {
 		refusal = game.Error{Code: "UNEXPECTED"}
 	}
 	return Reply{
-		Type: "reply", ID: id, Error: &errorJSON{Code: refusal.Code, Limit: refusal.Limit},
+		Type:  "reply",
+		ID:    id,
+		Error: &errorJSON{Code: refusal.Code, Limit: refusal.Limit},
 	}
 }
 
