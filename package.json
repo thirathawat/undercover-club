@@ -17,7 +17,7 @@
     "node": "^24.15.0 || >=26"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-sans-thai": "^5.3.1",
+    "@fontsource/ibm-plex-sans-thai": "^6.0.0",
     "@fontsource/sora": "^5.3.1",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
